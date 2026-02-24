@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countdown to Vietnam</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+            color: #333;
+            text-align: center;
+            padding: 50px;
+        }
+        h1 {
+            color: #4CAF50;
+        }
+        .countdown {
+            font-size: 48px;
+            font-weight: bold;
+        }
+        .celebration {
+            margin: 20px 0;
+            font-size: 24px;
+            color: #e91e63;
+        }
+        footer {
+            margin-top: 50px;
+            font-size: 18px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <h1>Countdown to Your New Life in Vietnam!</h1>
+    <div class="countdown" id="countdown"></div>
+    <div class="celebration">🎉 Get ready to embrace the Vietnamese lifestyle and culture! 🇻🇳</div>
+    <footer>
+        <p>Motivational Quote: "The journey of a thousand miles begins with a single step."</p>
+    </footer>
+    <script>
+        // Set the date we're counting down to
+        const countdownDate = new Date("June 18, 2026 07:29:00").getTime();
+
+        // Update the countdown every 1 second
+        const interval = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = countdownDate - now;
+
+            // Time calculations for days, hours, minutes and seconds
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Display the result in the countdown element
+            document.getElementById("countdown").innerHTML = days + "d " + hours + "h " + minutes + "m " + seconds + "s ";
+
+            // If the countdown is over, display a message
+            if (distance < 0) {
+                clearInterval(interval);
+                document.getElementById("countdown").innerHTML = "Time's up! 🎊 Welcome to Vietnam!";
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
